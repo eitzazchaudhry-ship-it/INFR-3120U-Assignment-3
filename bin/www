@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+// bin/www - starts the HTTP server
+const app = require('../app');
+const http = require('http');
+
+// port comes from .env or the hosting provider, 3000 by default
+const port = process.env.PORT || 3000;
+app.set('port', port);
+
+const server = http.createServer(app);
+server.listen(port, () => console.log('DueDate running on port ' + port));
+
+// stop with a clear message if the port is already taken
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error('Port ' + port + ' is already in use');
+    process.exit(1);
+  }
+  throw error;
+});
