@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<!-- Splash section -->
+<section class="hero text-center">
+  <div class="container">
+    <span class="hero-label">STUDENT ASSIGNMENT TRACKER</span>
+    <h1 class="display-4 fw-bold mt-3">Never miss a <span class="accent">due date</span> again.</h1>
+    <p class="lead mx-auto hero-text">Keep every assignment, course and deadline in one clean list. Add them, update them as you go, and clear them off when they're done.</p>
+    <a href="/assignments" class="btn btn-accent btn-lg me-2">View Assignments</a>
+    <a href="/assignments#add" class="btn btn-outline-light btn-lg">Add One</a>
+  </div>
+</section>
+
+<!-- Totals from the database -->
+<section class="container stats-row">
+  <div class="row g-3 text-center">
+    <div class="col-md-4"><div class="stat-card"><div class="stat-num"><%= total %></div>Total tracked</div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-num"><%= done %></div>Completed</div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-num"><%= urgent %></div>High priority left</div></div>
+  </div>
+</section>
+
+<!-- Next three deadlines -->
+<section class="content-section container">
+  <h2 class="text-center fw-bold mb-4">Coming up next</h2>
+  <% if (upcoming.length === 0) { %>
+    <p class="empty-box">Nothing due yet. <a href="/assignments#add">Add your first assignment</a>.</p>
+  <% } else { %>
+    <div class="row g-4">
+      <% upcoming.forEach(item => { %>
+        <div class="col-md-4">
+          <article class="assignment-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <h3 class="h5 mb-1"><%= item.title %></h3>
+              <span class="badge bg-<%= item.priority === 'High' ? 'danger' : (item.priority === 'Medium' ? 'warning text-dark' : 'secondary') %>"><%= item.priority %></span>
+            </div>
+            <p class="text-muted mb-0"><%= item.course %> &middot; Due <%= item.dueDate.toISOString().slice(0, 10) %></p>
+          </article>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<section class="content-section container">
+  <h2 class="text-center fw-bold mb-4">How it works</h2>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="feature-card h-100"><h5>1. Add</h5><p class="mb-0">Enter the title, course, due date, priority and any notes.</p></div></div>
+    <div class="col-md-4"><div class="feature-card h-100"><h5>2. Track</h5><p class="mb-0">See the soonest deadlines first and filter by status.</p></div></div>
+    <div class="col-md-4"><div class="feature-card h-100"><h5>3. Finish</h5><p class="mb-0">Edit your progress, mark it done, or delete it after a confirmation.</p></div></div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

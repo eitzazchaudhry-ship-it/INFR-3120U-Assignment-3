@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<!-- Public list page: every document from the assignments collection -->
+<section id="list" class="content-section container">
+  <h1 class="h2 fw-bold">All Assignments</h1>
+  <p class="text-muted"><%= assignments.length %> assignment<%= assignments.length === 1 ? '' : 's' %> found, soonest due date first.</p>
+
+  <!-- Search by title or course -->
+  <form method="GET" action="/assignments" class="row g-2 mb-3">
+    <div class="col-sm-8 col-md-9">
+      <input class="form-control" type="search" name="q" placeholder="Search by title or course" value="<%= q %>">
+    </div>
+    <% if (activeStatus !== 'All') { %><input type="hidden" name="status" value="<%= activeStatus %>"><% } %>
+    <div class="col-sm-4 col-md-3"><button class="btn btn-navy w-100" type="submit">Search</button></div>
+  </form>
+
+  <!-- Status filter links that keep the current search -->
+  <% const filterLink = s => {
+       const params = new URLSearchParams();
+       if (s !== 'All') params.set('status', s);
+       if (q) params.set('q', q);
+       const query = params.toString();
+       return '/assignments' + (query ? '?' + query : '') + '#list';
+     }; %>
+  <div class="mb-4 d-flex flex-wrap gap-2">
+    <% ['All', 'Not Started', 'In Progress', 'Done'].forEach(s => { %>
+      <a class="btn btn-sm <%= activeStatus === s ? 'btn-navy' : 'btn-outline-navy' %>" href="<%= filterLink(s) %>"><%= s %></a>
+    <% }) %>
+  </div>
+
+  <%- include('components/assignment-list', { assignments }) %>
+</section>
+
+<!-- Add form (Create) -->
+<section id="add" class="content-section container">
+  <h2 class="h3 fw-bold">Add an Assignment</h2>
+  <%- include('components/assignment-form', {
+    item: {},
+    action: '/assignments',
+    buttonLabel: 'Save Assignment'
+  }) %>
+</section>
+
+<%- include('partials/footer') %>

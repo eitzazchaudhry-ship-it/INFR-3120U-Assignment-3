@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<div class="container py-5 text-center">
+  <h1 class="fw-bold">Something went wrong</h1>
+  <p class="lead"><%= message %></p>
+  <% if (error.stack) { %><pre class="text-start small"><%= error.stack %></pre><% } %>
+  <a href="/" class="btn btn-accent">Back to home</a>
+</div>
+<%- include('partials/footer') %>

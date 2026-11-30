@@ -1,0 +1,44 @@
+<%# Form shared by add and edit. Receives item, action and buttonLabel from the page that includes it. %>
+<form action="<%= action %>" method="POST" class="assignment-form">
+  <div class="row g-3">
+    <div class="col-md-8">
+      <label class="form-label">Title
+        <input class="form-control" name="title" required value="<%= item.title || '' %>">
+      </label>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Course
+        <input class="form-control" name="course" required placeholder="e.g. INFR3120" value="<%= item.course || '' %>">
+      </label>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Due date
+        <input class="form-control" type="date" name="dueDate" required value="<%= item.dueDate ? item.dueDate.toISOString().slice(0, 10) : '' %>">
+      </label>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Priority
+        <select class="form-select" name="priority">
+          <% ['Low', 'Medium', 'High'].forEach(p => { %>
+            <option <%= (item.priority || 'Medium') === p ? 'selected' : '' %>><%= p %></option>
+          <% }) %>
+        </select>
+      </label>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Status
+        <select class="form-select" name="status">
+          <% ['Not Started', 'In Progress', 'Done'].forEach(s => { %>
+            <option <%= (item.status || 'Not Started') === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </label>
+    </div>
+    <div class="col-12">
+      <label class="form-label">Notes (optional)
+        <textarea class="form-control" name="notes" rows="2"><%= item.notes || '' %></textarea>
+      </label>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-accent mt-3"><%= buttonLabel %></button>
+</form>
