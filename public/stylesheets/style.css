@@ -1,0 +1,59 @@
+/* DueDate custom styles, used on top of Bootstrap 5.3.3 (third party stylesheet, https://getbootstrap.com) */
+
+:root {
+  --navy: #0f1b33;
+  --navy-light: #1c2f57;
+  --accent: #ffb703;
+  --bg: #f4f6fb;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1b2438;
+}
+
+/* shared header + footer */
+.site-header { background: var(--navy); }
+.site-footer { background: var(--navy); color: #c5cde0; padding: 24px 0; margin-top: 40px; }
+.accent { color: var(--accent); }
+
+/* buttons */
+.btn-accent { background: var(--accent); color: var(--navy); font-weight: 600; border: none; }
+.btn-accent:hover { background: #ffc934; color: var(--navy); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-outline-navy { border: 1px solid var(--navy); color: var(--navy); }
+.btn-outline-navy:hover { background: var(--navy); color: #fff; }
+
+/* home page splash */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #fff;
+  padding: 90px 0 110px;
+}
+.hero-label { color: var(--accent); letter-spacing: 2px; font-size: 13px; font-weight: bold; }
+.hero-text { max-width: 620px; color: #d7def0; margin-bottom: 24px; }
+
+/* stat cards overlap the bottom of the hero */
+.stats-row { margin-top: -50px; position: relative; }
+.stat-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 6px 18px rgba(15, 27, 51, .12); }
+.stat-num { font-size: 2.2rem; font-weight: 700; color: var(--navy); }
+
+.content-section { padding-top: 50px; padding-bottom: 20px; }
+.feature-card { background: #fff; border-top: 4px solid var(--accent); border-radius: 10px; padding: 20px; box-shadow: 0 3px 10px rgba(15, 27, 51, .08); }
+
+/* assignment cards + forms */
+.assignment-card { background: #fff; border-radius: 12px; padding: 18px; border-left: 5px solid var(--accent); box-shadow: 0 3px 10px rgba(15, 27, 51, .08); }
+.assignment-card summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+.assignment-form { background: #fff; border-radius: 12px; padding: 20px; margin-top: 12px; }
+.assignment-card .assignment-form { padding: 10px 0 0; background: transparent; }
+.assignment-form label { width: 100%; font-weight: 600; }
+.form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(255, 183, 3, .25); }
+.empty-box { background: #fff; border: 1px dashed #b8c2db; border-radius: 10px; padding: 30px; text-align: center; }
+
+/* footer links */
+.footer-links a { color: #c5cde0; margin-left: 18px; text-decoration: none; }
+.footer-links a:hover { color: var(--accent); }
+.site-footer hr { border-color: #33466e; }
