@@ -7,7 +7,11 @@
     <h1 class="display-4 fw-bold mt-3">Never miss a <span class="accent">due date</span> again.</h1>
     <p class="lead mx-auto hero-text">Keep every assignment, course and deadline in one clean list. Add them, update them as you go, and clear them off when they're done.</p>
     <a href="/assignments" class="btn btn-accent btn-lg me-2">View Assignments</a>
-    <a href="/assignments#add" class="btn btn-outline-light btn-lg">Add One</a>
+    <% if (currentUser) { %>
+      <a href="/assignments#add" class="btn btn-outline-light btn-lg">Add One</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-outline-light btn-lg">Log in to Add</a>
+    <% } %>
   </div>
 </section>
 
@@ -24,7 +28,9 @@
 <section class="content-section container">
   <h2 class="text-center fw-bold mb-4">Coming up next</h2>
   <% if (upcoming.length === 0) { %>
-    <p class="empty-box">Nothing due yet. <a href="/assignments#add">Add your first assignment</a>.</p>
+    <p class="empty-box">Nothing due yet.
+      <% if (currentUser) { %><a href="/assignments#add">Add your first assignment</a>.<% } else { %><a href="/login">Log in</a> to add one.<% } %>
+    </p>
   <% } else { %>
     <div class="row g-4">
       <% upcoming.forEach(item => { %>
@@ -47,7 +53,7 @@
   <div class="row g-4">
     <div class="col-md-4"><div class="feature-card h-100"><h5>1. Add</h5><p class="mb-0">Enter the title, course, due date, priority and any notes.</p></div></div>
     <div class="col-md-4"><div class="feature-card h-100"><h5>2. Track</h5><p class="mb-0">See the soonest deadlines first and filter by status.</p></div></div>
-    <div class="col-md-4"><div class="feature-card h-100"><h5>3. Finish</h5><p class="mb-0">Edit your progress, mark it done, or delete it after a confirmation.</p></div></div>
+    <div class="col-md-4"><div class="feature-card h-100"><h5>3. Finish</h5><p class="mb-0">Log in to edit your progress, mark it done, or delete it after a confirmation.</p></div></div>
   </div>
 </section>
 

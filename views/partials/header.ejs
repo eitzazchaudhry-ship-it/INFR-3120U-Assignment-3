@@ -25,7 +25,20 @@
           <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
             <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="/assignments">Assignments</a></li>
-            <li class="nav-item"><a class="btn btn-accent btn-sm" href="/assignments#add">+ Add New</a></li>
+            <% if (currentUser) { %>
+              <li class="nav-item"><a class="btn btn-accent btn-sm" href="/assignments#add">+ Add New</a></li>
+              <li class="nav-item d-flex align-items-center gap-2 text-white">
+                <% if (currentUser.photo) { %><img class="user-avatar" src="<%= currentUser.photo %>" alt=""><% } %>
+                <span class="small"><%= currentUser.displayName %></span>
+              </li>
+              <li class="nav-item">
+                <form action="/logout" method="POST" class="m-0">
+                  <button class="btn btn-outline-light btn-sm" type="submit">Log out</button>
+                </form>
+              </li>
+            <% } else { %>
+              <li class="nav-item"><a class="btn btn-accent btn-sm" href="/login">Log in</a></li>
+            <% } %>
           </ul>
         </div>
       </div>

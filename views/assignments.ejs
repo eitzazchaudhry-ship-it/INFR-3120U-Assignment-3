@@ -31,14 +31,20 @@
   <%- include('components/assignment-list', { assignments }) %>
 </section>
 
-<!-- Add form (Create) -->
+<!-- Add form (Create): only for logged in users -->
 <section id="add" class="content-section container">
-  <h2 class="h3 fw-bold">Add an Assignment</h2>
-  <%- include('components/assignment-form', {
-    item: {},
-    action: '/assignments',
-    buttonLabel: 'Save Assignment'
-  }) %>
+  <% if (currentUser) { %>
+    <h2 class="h3 fw-bold">Add an Assignment</h2>
+    <%- include('components/assignment-form', {
+      item: {},
+      action: '/assignments',
+      buttonLabel: 'Save Assignment'
+    }) %>
+  <% } else { %>
+    <div class="empty-box">
+      You are viewing as a guest. <a href="/login">Log in with Google or GitHub</a> to add, edit or delete assignments.
+    </div>
+  <% } %>
 </section>
 
 <%- include('partials/footer') %>

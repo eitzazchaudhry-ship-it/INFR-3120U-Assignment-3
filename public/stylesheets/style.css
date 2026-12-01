@@ -57,3 +57,8 @@ body {
 .footer-links a { color: #c5cde0; margin-left: 18px; text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
 .site-footer hr { border-color: #33466e; }
+/* logged in user in the navbar */
+.user-avatar { width: 28px; height: 28px; border-radius: 50%; }
+
+/* login page */
+.login-card { max-width: 440px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 6px 18px rgba(15, 27, 51, .12); }

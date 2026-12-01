@@ -11,7 +11,7 @@
         <div class="col-md-6 text-md-end footer-links">
           <a href="/">Home</a>
           <a href="/assignments">Assignments</a>
-          <a href="/assignments#add">Add New</a>
+          <% if (currentUser) { %><a href="/assignments#add">Add New</a><% } else { %><a href="/login">Log in</a><% } %>
         </div>
       </div>
       <hr>

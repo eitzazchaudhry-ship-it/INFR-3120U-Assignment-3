@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<section class="content-section container">
+  <div class="login-card text-center">
+    <h1 class="h3 fw-bold">Log in to DueDate</h1>
+    <p class="text-muted">Guests can view assignments. Logging in lets you add, edit and delete them.</p>
+    <div class="d-grid gap-3 mt-4">
+      <% if (googleEnabled) { %><a class="btn btn-outline-navy btn-lg" href="/auth/google">Continue with Google</a><% } %>
+      <% if (githubEnabled) { %><a class="btn btn-navy btn-lg" href="/auth/github">Continue with GitHub</a><% } %>
+      <% if (!googleEnabled && !githubEnabled) { %><p class="text-danger mb-0">No login providers are set up yet.</p><% } %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

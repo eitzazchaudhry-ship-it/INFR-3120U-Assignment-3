@@ -1,6 +1,6 @@
 <%# One card per assignment, with an inline edit form and a delete button %>
 <% if (assignments.length === 0) { %>
-  <p class="empty-box">No assignments found. Try a different search or add one below.</p>
+  <p class="empty-box">No assignments found. Try a different search.</p>
 <% } else { %>
   <div class="row g-4">
     <% assignments.forEach(item => { %>
@@ -14,26 +14,28 @@
           <span class="badge bg-<%= item.status === 'Done' ? 'success' : (item.status === 'In Progress' ? 'info text-dark' : 'dark') %>"><%= item.status %></span>
           <% if (item.notes) { %><p class="mt-2 mb-2"><%= item.notes %></p><% } %>
 
-          <div class="mt-3">
-            <!-- Edit form opens inside the card -->
-            <details>
-              <summary>Edit</summary>
-              <%- include('./assignment-form', {
-                item: item,
-                action: '/assignments/' + item._id + '/edit',
-                buttonLabel: 'Save Changes'
-              }) %>
-            </details>
+          <% if (currentUser) { %>
+            <div class="mt-3">
+              <!-- Edit form opens inside the card -->
+              <details>
+                <summary>Edit</summary>
+                <%- include('./assignment-form', {
+                  item: item,
+                  action: '/assignments/' + item._id + '/edit',
+                  buttonLabel: 'Save Changes'
+                }) %>
+              </details>
 
-            <!-- Delete asks for confirmation before the form is submitted -->
-            <form action="/assignments/<%= item._id %>/delete" method="POST" class="mt-2"
-                  data-title="<%= item.title %>"
-                  onsubmit="return confirm('Delete ' + this.dataset.title + '? This cannot be undone.');">
-              <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-            </form>
-          </div>
+              <!-- Delete asks for confirmation before the form is submitted -->
+              <form action="/assignments/<%= item._id %>/delete" method="POST" class="mt-2"
+                    data-title="<%= item.title %>"
+                    onsubmit="return confirm('Delete ' + this.dataset.title + '? This cannot be undone.');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </div>
+          <% } %>
         </article>
       </div>
     <% }) %>
   </div>
-<% } %>
+<% } %> 
